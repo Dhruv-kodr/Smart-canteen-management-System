@@ -1,0 +1,36 @@
+{% extends "adminparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12 mx-auto rounded-3">
+            <h1 style="text-align:center; color: maroon;">View product</h1>   
+
+        </div>
+    </div>
+
+   <table class="table  text-dark table-responsive">
+            <tr>
+                <th>S. no</th>
+                <th>Name</th>
+                <th>price</th>
+                <th>cat</th>
+                <th>Pic</th>
+                <th>Desc</th>
+                <th colspan="2" class="ps-5">Action</th>
+              
+            </tr>
+            {% for i in pro %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.name}}</td>
+                <td>{{i.price}}</td>
+                <td>{{i.cat}}</td>
+                <td>
+                    <img src="/media/{{i.pic}}" alt="{{i.name}}">
+                </td>
+                <td>{{i.desc}}</td>
+                <td><a href="{%url 'adminapp:editpro' i.id%}" class="btn btn-sm btn-warning">Edit</a></td>
+                <td><a href="{%url 'adminapp:deletepro' i.id%}" class="btn btn-sm btn-danger">Delete</a></td>
+            </tr>
+            {%endfor%}
+        </table>
+{% endblock body %}

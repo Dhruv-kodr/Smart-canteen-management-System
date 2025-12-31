@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, sans-serif;">
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f6f8; padding:20px;">
+    <tr>
+      <td align="center">
+
+        <!-- Main Container -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="background-color:#ffffff; border-radius:10px; overflow:hidden; border:1px solid #e0e0e0;">
+
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background:linear-gradient(90deg,#0aa388,#008f76); padding:25px;">
+              <h1 style="margin:0; color:#ffffff; font-size:22px; font-weight:bold;">RECG Smart Canteen</h1>
+              <p style="margin:5px 0 0; color:#dff6f1; font-size:14px;">Fast • Fresh • Smart</p>
+            </td>
+          </tr>
+
+          <!-- Order Status Banner -->
+          <tr>
+            <td align="center" style="padding:20px;">
+              <div style="display:inline-block; padding:12px 18px; border-radius:50px; background-color:
+                {% if status == 'Delivered' %}#d4f5e1
+                {% elif status == 'Canceled' %}#fce0e0
+                {% else %}#fff6d6{% endif %};
+                color:
+                {% if status == 'Delivered' %}#0f8a50
+                {% elif status == 'Canceled' %}#c0392b
+                {% else %}#b26a00{% endif %};
+                font-weight:bold; font-size:14px;">
+                {{ status }}
+              </div>
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; color:#333;">
+              <p style="font-size:15px; line-height:1.6;">Hello <strong>{{ name }}</strong>,</p>
+              <p style="font-size:15px; line-height:1.6;">
+                Your order <strong>#{{ order_id }}</strong> for <strong>{{ product_name }}</strong> has been updated to 
+                <strong style="color:
+                  {% if status == 'Delivered' %}#0f8a50
+                  {% elif status == 'Canceled' %}#c0392b
+                  {% else %}#b26a00{% endif %};">{{ status }}</strong>.
+              </p>
+              <p style="font-size:14px; color:#666; margin-top:15px;">
+                We appreciate your trust in RECG Smart Canteen. If you have any questions, feel free to reach out to our support team.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Call to Action -->
+          <tr>
+            <td align="center" style="padding:20px;">
+              <a href="#" style="background-color:#0aa388; color:#ffffff; text-decoration:none; padding:12px 24px; font-size:14px; font-weight:bold; border-radius:6px; display:inline-block;">View My Order</a>
+            </td>
+          </tr>
+
+          <!-- Divider -->
+          <tr>
+            <td style="padding:0 30px;">
+              <hr style="border:none; height:1px; background-color:#eeeeee;">
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:15px; font-size:12px; color:#888;">
+              © {{ year }} RECG Gonda Smart Canteen. All rights reserved.<br>
+              You are receiving this email because you placed an order with us.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

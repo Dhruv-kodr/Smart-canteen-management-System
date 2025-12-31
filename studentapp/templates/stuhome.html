@@ -1,0 +1,70 @@
+{% extends "stuparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12">
+            <h1 style="text-align:center; color: maroon;">Student Home</h1>   
+              
+        </div>
+    </div>
+    <div class="row my-5">
+        <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-user fs-1"></i>
+            <div>
+                <h4>{{stu.name}}</h4>
+                <h5>{{stu.number}}</h5>
+                <h5>{{stu.email}}</h5>
+            <h5>Students</h5>
+            </div>
+        </div>
+         <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            
+            <i class="fa-brands fa-product-hunt fs-1"></i>
+            <div>
+                <h1>{{pl}}</h1>
+                <h5>Products</h5>
+            </div>
+        </div>
+        <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-cart-shopping fs-1"></i>
+            <div>
+                <h1>{{ol}}</h1>
+            <h5>Orders</h5>
+            </div>
+        </div>
+    </div>
+    <div class="row my-5">
+        <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-clock fs-1"></i>
+            <div>
+                <h1>{{prol}}</h1>
+            <h5>Pending Orders</h5>
+            </div>
+        </div>
+        <!-- <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-spinner fs-1"></i>
+            <div>
+                <h1>{{ol}}</h1>
+            <h5>Processing Orders</h5>
+            </div>
+        </div>
+        <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-ban fs-1"></i>
+            <div>
+                <h1>{{ol}}</h1>
+            <h5>Cancelled orders</h5>
+            </div>
+        </div>
+    </div>
+    <div class="row my-5">
+        <div class="col-sm-3 d-flex justify-content-between mx-auto p-5 bg-light shadow-lg text-center text-dark">
+            <i class="fa-solid fa-truck fs-1"></i>
+            <div>
+                <h1>{{ol}}</h1>
+            <h5>Delivered Orders</h5>
+            </div>
+        </div>
+    </div> -->
+
+
+
+{% endblock body %}

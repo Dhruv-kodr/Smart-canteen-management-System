@@ -1,0 +1,430 @@
+{%extends 'parent.html'%}
+{%block body%}
+{%load static%} 
+        <!-- slider start -->
+    <div class="row">
+      <div class="col-md-12 p-0">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+              aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+              aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+              aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.6)),url('../static/img/gl1.jpg');
+                   background-size: cover;
+                   width:100%;
+   background-repeat: no-repeat;
+                    height: 80vh;
+                        ">
+             
+              <div class="carousel-caption d-none d-md-block bg-dark " style="opacity: 0.7; position: absolute; bottom: 150px;">
+                <h5>Welcome To Maa Pateshwari Devi, Rajkiya Engineering College, Gonda</h5>
+                <p>REC Gonda blends modern education with traditional values.</p>
+              </div>
+            </div>
+            <div class="carousel-item " style="background-image: linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.6)),url('../static/img/gl2.jpg');
+   background-size: cover;
+     width:100%;
+   background-repeat: no-repeat;
+  
+   height: 80vh;
+   ">
+            
+              <div class="carousel-caption d-none d-md-block bg-dark"  style="opacity: 0.7;position: absolute; bottom: 150px;">
+                <h5>Education Par Excellence</h5>
+                <p>REC A global leader in education and knowledge.</p>
+              </div>
+            </div>
+            <div class="carousel-item " style="background-image: linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.6)),url('../static/img/gl3.jpg');
+   background-size: cover;
+     width:100%;
+   background-repeat: no-repeat;
+ 
+   height: 80vh;
+ "> <img src="img/sapce.png" alt="" style="position: absolute; bottom: 0px;" class="w-100">
+              <div class="carousel-caption d-none d-md-block bg-dark"  style="opacity: 0.7;position: absolute; bottom: 150px;">
+                <h5>Welcome To Rajkiya Engineering College, Gonda</h5>
+                <p>REC Gonda blends modern education with traditional values.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+           <img src="{%static 'img/sapce.png'%}" alt="" style="position: absolute; bottom: 0px;height:200px;width:100% " class=" ">
+        </div>
+       
+      </div>
+    </div>
+    <!-- slider end -->
+
+        <!-- announcement -->
+        <div class="row py-3">
+            <div class="col-md-2 " style="background-color: #8b0000; color:white;">
+                Announcement
+            </div>
+            <div class="col-12 col-md-10 border" style="color: black;">
+                <marquee  direction="left" scrollamount="4" onmouseover="stop()" onmouseout="start()">
+                    <div  style="display: flex; gap: 15px; ">
+                        <div style="white-space: nowrap;">
+                            <a href="#" target="_blank"
+                                style="text-decoration:none; color:black;">
+                                <i class="fas fa-download me-1"></i>  Rajkiya Engineering Gonda Guest Faculty Recruitment
+                                for Academic Session 2025-26
+                            </a>
+                            <span>||</span>
+                        </div>
+                        <div>
+                            <a href="#" target="_blank"
+                                style="text-decoration:none; color:black;">
+                                <i class="fas fa-download me-1"></i>  Quotation Notice- Date: 26/05/2025
+                            </a>
+                            <span>||</span>
+                        </div>
+
+                    </div>
+                </marquee>
+            </div>
+        </div>
+   
+    <!-- announcement end-->
+
+    <!-- College start -->
+     <div class="row py-5" style="background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('../static/img/bg1.jpg'); background-size:cover; background-attachment:fixed;background-repeat:no-repeat" >
+        <div class="col-sm-10 mx-auto">
+            <h4 class=" mx-auto" style="color: #8b0000;border-left:6px solid #8b0000" >&nbsp;  Maa Pateshwari Devi, Rajkiya Engineering College, Gonda</h4>
+            <hr class="w-50 ">
+            <div class="row mx-3">
+                <div class="col-md-8 " style="text-align: justify;line-height:25px;font-size:16px">
+                    it is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like). and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like)
+                </div>
+                <div class="col-md-4">
+                    <img src="{%static 'img/college.jpg'%}" alt="" class="img-fluid" >
+                </div>
+
+            </div>
+        </div>
+     </div>
+    <!-- College End -->
+         <!-- our mentors -->
+     <div class="row p-4 " style="background-color: #8b0000;">
+        <div class="col-md-9 mx-auto">
+            <h3 class="text-center text-white">Our Mentors</h3>
+            <div class="row mx-auto">
+                <div class="row row-cols-1 row-cols-md-4 g-3 images">
+  <div class="col ">
+    <div class="card h-100 " >
+      <img src="{%static 'img/mentors/m-1.jpg'%}" class="card-img-top mx-auto my-2 img-fluid" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000; ">Smt. Anandiben Patel</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text " style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500">Hon’ble Governor
+Uttar Pradesh</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/mentors/m-2.jpg'%}" class="card-img-top mx-auto my-2 img-fluid" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000;">Shri Yogi Adityanath</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500">Hon’ble Chief Minister
+Uttar Pradesh</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/mentors/m-3.jpg'%}" class="card-img-top mx-auto my-2 img-fluid" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title " style="color: #8b0000;">Shri Ashish Patel</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text"style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500">Hon'ble Minister of Technical Education</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/mentors/m-4.jpg'%}" class="card-img-top mx-auto my-2 img-fluid" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000;">Prof. J. P. Pandey</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500">Vice Chancellor, AKTU
+Uttar Pradesh</p>
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+     </div>
+    <!-- our mentors end -->
+
+    <!-- Director -->
+     <div class="row py-4 px-4" style="background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('../static/img/bg1.jpg'); background-size:cover; background-attachment:fixed;background-repeat:no-repeat" >
+        <div class="col-md-9 mx-auto">
+            <div class="row mx-auto">
+                <h4 class=" " style="color: #8b0000;border-left:6px solid #8b0000" > Director Massage</h4>
+                <div class="col-md-4 border border-2 text-center">
+                    <img src="{%static 'img/director.jpg'%}" class="img-fluid px-4 py-2 h-75" alt="">
+                    <h4 class=" " style="color: #8b0000;"> Prof. Yogesh Kumar Chauhan</h4>
+                    <hr>
+                    <p>Director of Rajkiya Engineering College, Gonda</p>
+                </div>
+                <div class="col-md-8 border border-2">
+                    <h5 class="ms-3 my-3 " style="color: #8b0000;"> Dear Student</h5>
+                    <hr>
+                    <p style="line-height: 33px;text-align:justify">Welcome to Rajkiya Engineering College, Gonda! As the Director, I’m honored to lead an institution focused on academic excellence, innovation, and holistic development. Education is the key to a meaningful life, and at REC Gonda, we equip students with the knowledge, skills, and values to succeed in a rapidly evolving world. We strive to shape not only skilled engineers but responsible citizens and visionary leaders who contribute to society. Our dedicated faculty foster a learning environment that promotes creativity, curiosity, and critical thinking. With modern infrastructure and advanced labs, REC Gonda provides the perfect platform for you to realize your dreams. Dear students, success comes to those who dream big and work hard. Embrace challenges, stay disciplined, and never stop learning. Your attitude and efforts will determine your success. To the parents, thank you for trusting us with your child’s future. Together, we’ll help them excel.</p>
+                    <h6 style="color: #8b0000;">Wishing you all a successful journey ahead!</h6>
+                </div>
+            </div>
+        </div>
+     </div>
+    <!-- Director end -->
+
+    
+    <!-- Features -->
+     <div class="row py-4" style="background-color: #8b0000;">
+        <div class="col-md-9 mx-auto">
+            <div class="row mx-auto">
+                <div>
+                <h4 class="fw-bolder text-center text-white">Features & Facilities
+                    <hr class=" mx-auto " style="width: 10%;color:white;border:3px solid rgb(248, 245, 245)" >
+                </h4>
+                </div>
+                <div class="col-md-12">
+                    <div class="row row-cols-1 row-cols-md-4 g-3 images-2">
+  <div class="col ">
+    <div class="card h-100 " >
+      <img src="{%static 'img/faculty/im-1.webp'%}" class="card-img-top  mx-auto my-2 px-2" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000; "><i class="fa fa-computer"></i>   Computer Center</h5>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/faculty/im-2.jpg'%}" class="card-img-top mx-auto my-2 px-2" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000;"><i class="fa fa-library"></i>  Library</h5>
+        
+       
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/faculty/im-3.jpg'%}" class="card-img-top mx-auto my-2 px-2" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title " style="color: #8b0000;"> Curricular Activities</h5>
+       
+       </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/faculty/im-4.webp'%}" class="card-img-top mx-auto my-2 px-2" alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000;"> 24x7 Internet</h5>
+        
+        
+      </div>
+    </div>
+  </div>
+</div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+    <!-- Features end -->
+
+<!--our course  -->
+     <div class="row py-5"style="background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('../static/img/bg1.jpg'); background-size:cover; background-attachment:fixed;background-repeat:no-repeat" >
+        <div class="col-md-9 mx-auto">
+            <div class="row mx-auto">
+                <div>
+                <h2 class="fw-bolder text-center " style="color: #8b0000;">Our Course
+                    <hr class=" mx-auto " style="width: 10%;border:3px solid #8b0000" >
+                </h2>
+                </div>
+                <div class="col-md-12">
+                    <div class="row row-cols-1 row-cols-md-4 g-3 images-2">
+  <div class="col ">
+    <div class="card h-100 " >
+      <img src="{%static 'img/eng/ig-2.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title" style="color: #8b0000; font-size:16px"><i class="fa-solid fa-compass-drafting"></i>   Civil Engineering</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text btn text-white" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500; background-color:#8b0000">Read more</p>
+        
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/eng/img-1.avif'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title " style="color: #8b0000;font-size:16px"><i class="fa fa-gear"></i>  Mechanical Engineering</h5>
+        <hr class="w-50 mx-auto">
+      <p class="card-text btn text-white" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500; background-color:#8b0000">Read more</p>
+        
+       
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/eng/img-3.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title " style="color: #8b0000;font-size:16px"><i class="fa fa-computer"></i>  Computer Science</h5>
+       <hr class="w-50 mx-auto">
+        <p class="card-text btn text-white" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500; background-color:#8b0000">Read more</p>
+        
+       </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="{%static 'img/eng/img-4.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center">
+        <h5 class="card-title " style="color: #8b0000;font-size:16px"><i class="fa fa-bolt"></i>  Electrical Engineering</h5>
+        <hr class="w-50 mx-auto">
+        <p class="card-text btn text-white" style="font-size: 14px;color:rgb(82, 81, 80);font-weight:500; background-color:#8b0000">Read more</p>
+        
+        
+      </div>
+    </div>
+  </div>
+                </div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+<!-- our course end -->
+ <!-- bacha kucha  start-->
+<div class="row py-2" style="background-color: #8b0000;">
+  <div class="col-md-9 mx-auto">
+    <div class="row mx-auto">
+<div class="row row-cols-1 row-cols-md-3 g-3 images-2 marks">
+  <div class="col">
+    <div class="card " >
+      <h5 class="text-center py-2" style="background-color: #ffc107;">Circulars & Notices</h5>
+      <marquee behavior="" scrollamount="4" onmousemove="stop()" onmouseout="start()" direction="up">
+      <div class="content px-5" style="font-size:14px;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <h6>First year registration form</h6>
+        <a href="#"><i class="fa fa-file" style="color: #ffc107;"></i> Downlaod File</a>
+        <hr>
+        <h6>Second year registration form</h6>
+        <a href="#"><i class="fa fa-file" style="color: #ffc107;"></i> Downlaod File</a>
+        <hr>
+        <h6>AFFIDAVITE_ANTIRAGGING-1</h6>
+        <a href="#"><i class="fa fa-file" style="color: #ffc107;"></i> Downlaod File</a>
+        <hr>
+        <h6>AFFIDAVITE_ANTIRAGGING-2</h6>
+        <a href="#"><i class="fa fa-file" style="color: #ffc107;"></i> Downlaod File</a>
+        <hr>
+        <h6>MEDICAL CERTIFICATE</h6>
+        <a href="#"><i class="fa fa-file" style="color: #ffc107;"></i> Downlaod File</a>
+        <hr>
+      </div>
+      </marquee>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card ">
+      <h5 class="text-center py-2" style="font-size:14px;background-color: #ffc107;">Circulars & Notices</h5>
+      <marquee behavior="" scrollamount="4" onmousemove="stop()" onmouseout="start()" direction="up" class="h-100">
+      <div class="content px-5 " style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+         <a href="#" style="color: black; font-weight:600">First year registration form</a>
+        <hr>
+        <a href="#" style="color: black; font-weight:600">Second year registration form</a>
+      </div>
+      </marquee>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card ">
+      <h5 class="text-center py-2" style="background-color: #ffc107;">Circulars & Notices</h5>
+      <marquee behavior=""  direction="up">
+      <div class="content px-3" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        
+       
+        
+      </div>
+      </marquee>
+    </div>
+  </div>
+  <div class="col">
+
+  </div>
+                </div>
+    </div>
+  </div>
+</div>
+<!-- bacha kucha end -->
+
+<!-- recent activity start-->
+ <div class="row py-4"style="background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('../static/img/bg1.jpg'); background-size:cover; background-attachment:fixed;background-repeat:no-repeat">
+  <div class="col-md-9 mx-auto">
+    <div class="row">
+       <h2 class="fw-bolder text-center " style="color: #8b0000;">Recent Activities
+                    <hr class=" mx-auto " style="width: 10%;border:3px solid #8b0000" >
+                </h2>
+      <div class="col-md-12">
+        <div class="row row-cols-1 row-cols-md-4 g-3 img-2">
+  <div class="col h-100 ">
+    <div class="card h-100 " >
+        
+      <img src="{%static 'img/activity/gl1 (1).jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center pos-1">
+       <p >Wining moment</p>
+      </div>
+    </div>
+  </div>
+  <div class="col h-100">
+    <div class="card h-100">
+      <img src="{%static 'img/activity/gl2.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center pos-1" >
+       <p>Caltular Event</p>
+      </div>
+    </div>
+  </div>
+  <div class="col h-100">
+    <div class="card h-100">
+      <img src="{%static 'img/activity/gl3.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center pos-1" >
+       <p>Workshop</p>
+      </div>
+    </div>
+  </div>
+  <div class="col h-100">
+    <div class="card h-100">
+      <img src="{%static 'img/activity/gl4.jpg'%}" class="card-img-top mx-auto " alt="...">
+      <div class="card-body text-center pos-1" >
+       <p>Sport event</p>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+ </div>
+<!-- recent activity end -->
+{%endblock%}

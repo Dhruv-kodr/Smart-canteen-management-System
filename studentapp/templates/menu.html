@@ -1,0 +1,370 @@
+{% extends "stuparent.html" %}
+{% block body %}
+<div class="container-fluid px-3 px-md-4 py-4"> 
+      <!-- Professional Banner -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="professional-banner text-center py-5">
+                <div class="banner-content">
+                    <h1 class="banner-title mb-3">Smart Canteen Menu</h1>
+                    <p class="banner-subtitle">REC Gonda</p>
+                    <div class="banner-divider"></div>
+                    <p class="banner-description">Quality Food, Quick Service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                {% for i in pro %}
+                <div class="col">
+                    <div class="professional-card">
+                        <!-- Card Image -->
+                        <div class="card-image-section">
+                            <img src="/media/{{i.pic}}" class="card-image" alt="{{i.name}}">
+                            <div class="card-badges">
+                                <span class="category-badge">{{i.cat}}</span>
+                                <span class="price-badge">₹{{i.price}}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="card-content">
+                            <div class="card-header">
+                                <h3 class="product-title">{{i.name}}</h3>
+                            </div>
+                            
+                            <p class="product-description">
+                                {{i.desc}}
+                            </p>
+
+                            <!-- Action Buttons -->
+                            <div class="card-actions">
+                                <div class="action-buttons">
+                                    <a href="{%url 'studentapp:cart' i.id %}" class="btn-action btn-cart">
+                                        <i class="fa-solid fa-cart-shopping"></i>
+                                        Add to Cart
+                                    </a>
+                                    <a href="{%url 'studentapp:buycart' i.id %}" class="btn-action btn-buy">
+                                        <i class="fa-solid fa-bolt"></i>
+                                        Buy Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Empty State -->
+            {% if not pro %}
+            <div class="text-center py-5">
+                <div class="empty-state">
+                    <i class="fa-solid fa-utensils fa-3x text-muted mb-3"></i>
+                    <h3 class="text-dark mb-2">Menu Coming Soon</h3>
+                    <p class="text-muted">We're updating our menu with new items</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Professional Banner */
+    .professional-banner {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 12px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .professional-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+    }
+
+    .banner-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .banner-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .banner-subtitle {
+        font-size: 1.3rem;
+        font-weight: 300;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .banner-divider {
+        width: 80px;
+        height: 3px;
+        background: white;
+        margin: 1rem auto;
+        opacity: 0.7;
+    }
+
+    .banner-description {
+        font-size: 1rem;
+        opacity: 0.8;
+        font-weight: 300;
+    }
+
+    /* Professional Card */
+    .professional-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e8ecef;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .professional-card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+        border-color: #d0d7de;
+    }
+
+    /* Card Image Section */
+    .card-image-section {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: #f8f9fa;
+    }
+
+    .card-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .professional-card:hover .card-image {
+        transform: scale(1.05);
+    }
+
+    .card-badges {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .category-badge {
+        background: rgba(30, 60, 114, 0.95);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .price-badge {
+        background: rgba(42, 82, 152, 0.95);
+        color: white;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    /* Card Content */
+    .card-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-header {
+        margin-bottom: 12px;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1e3c72;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .product-description {
+        color: #6c757d;
+        line-height: 1.5;
+        font-size: 0.9rem;
+        flex-grow: 1;
+        margin-bottom: 20px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Action Buttons */
+    .card-actions {
+        margin-top: auto;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+        font-size: 0.85rem;
+    }
+
+    .btn-cart {
+        background: #1e3c72;
+        color: white;
+        border: 1px solid #1e3c72;
+    }
+
+    .btn-buy {
+        background: white;
+        color: #1e3c72;
+        border: 1px solid #1e3c72;
+    }
+
+    .btn-cart:hover {
+        background: #2a5298;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .btn-buy:hover {
+        background: #1e3c72;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    /* Empty State */
+    .empty-state {
+        padding: 40px 20px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .banner-title {
+            font-size: 2rem;
+        }
+        
+        .banner-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .card-image-section {
+            height: 180px;
+        }
+        
+        .card-content {
+            padding: 16px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .professional-banner {
+            border-radius: 8px;
+            padding: 2rem 1rem !important;
+        }
+        
+        .banner-title {
+            font-size: 1.8rem;
+        }
+    }
+
+    /* Card Animation */
+    .col {
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Stagger animation for cards */
+    .col:nth-child(1) { animation-delay: 0.1s; }
+    .col:nth-child(2) { animation-delay: 0.2s; }
+    .col:nth-child(3) { animation-delay: 0.3s; }
+    .col:nth-child(4) { animation-delay: 0.4s; }
+    .col:nth-child(5) { animation-delay: 0.5s; }
+    .col:nth-child(6) { animation-delay: 0.6s; }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth hover effects
+        const cards = document.querySelectorAll('.professional-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+
+        // Add click effects to buttons
+        const buttons = document.querySelectorAll('.btn-action');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Add active state
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    });
+</script>
+{% endblock body %}

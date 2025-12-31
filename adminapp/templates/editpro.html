@@ -1,0 +1,35 @@
+{% extends "adminparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12 mx-auto rounded-3">
+            <h1 style="text-align:center; color: maroon;">Edit Product</h1>   
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <form action="" enctype="multipart/form-data" method="post" class="mx-auto w-75 text-dark p-5 bg-light shadow-lg rounded-3">
+                        {%csrf_token%}
+                        <h3 class="mb-4">Edit Product</h3>
+                        <label for="">Enter product name</label>
+                        <input type="text" value="{{pro.name}}" name="name" class="rounded-pill form-control ps-4 text-light">
+                        <br>
+                        <label for="">Enter product price</label>
+                        <input type="text" value="{{pro.price}}" name="price" class="rounded-pill form-control ps-4 text-light">
+                        <br>
+                        
+                        <label for="">Enter product catagory</label>
+                        <input type="text" value="{{pro.cat}}" name="cat" class="rounded-pill form-control ps-4 text-light">
+                        <br>
+                        <!-- <label for="">Upload product pic</label>
+                        <input type="file"  name="pic" class="rounded-pill bg-light border-0 text-dark form-control ps-4 text-light">
+                        <br> -->
+                        <label for="">Description</label>
+                        <textarea name="desc"  class=" bg-none form-control ps-4 text-light">{{pro.desc}}</textarea>
+                        <br><br>
+                        <input type="submit" class="btn form-control bg-primary" value="Update Product">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+{% endblock body %}

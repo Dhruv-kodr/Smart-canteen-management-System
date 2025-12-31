@@ -1,0 +1,39 @@
+{% extends "stuparent.html" %}
+{% load static %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12">
+            <h1 style="text-align:center; color: maroon;">Buy</h1>   
+              
+        </div>
+    </div>
+
+    <div class="row ">
+        <div class="col-sm-8 mx-auto p-5">
+            <form action="" method="post" class="text-dark mx-auto w-75 bh-light p-5 rounded-3 shadow-lg">
+                {%csrf_token%}
+                <h2 class="text-center">Order now</h2>
+                <br><br>
+                <b>Total Ammount:</b> Rs-
+                <input type="text" name="ammount" readonly value="{{tp}}" class="text-dark bg-light  border border-0 rounded-pill">
+                <br><br>
+                <b>Total Item:</b> 
+                <input type="text" name="qty" readonly value="{{cr.qty}}" class="text-dark bg-light  border border-0 rounded-pill">
+                <br><br>
+                Total Product: 1
+                <br><br>
+                <label for=""><b>Payment Method: </b></label> &nbsp;&nbsp;&nbsp;
+                <input type="radio" name="p" value="cod" id=""> COD &nbsp;&nbsp;
+                <input type="radio" name="p" value="op" id="op" > Online Payment
+                <div class="text-center my-5">
+                <img class="w-50" src="{%static 'assets/images/qr.jpg'%}" alt="">
+                </div>
+                <label for="">Transaction ID:</label>
+                <input type="text" name="transaction" class="bg-light form-control text-dark border border-dark rounded-pill ps-5">
+
+                <br><br>
+                <input type="submit" value="Place order" class="form-control btn btn-dark " >
+            </form>
+        </div>
+    </div>
+{% endblock body %}

@@ -1,0 +1,36 @@
+{% extends "stuparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12">
+            <h1 style="text-align:center; color: maroon;">View Feedback</h1>   
+              
+        </div>
+    </div>
+    
+<div class="container my-5">
+    <div class="row g-4">
+        {%for f in fb%}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="card h-100 shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                <div class="card-body text-dark p-4">
+                    <h4 class="text-center fw-bold mb-3"><u>Feedback Details</u></h4>
+                    
+                    <p><b>User ID:</b> {{ f.uid }}</p>
+                    
+                    <label class="fw-bold">Name:</label> 
+                    <input type="text" value="{{ f.name }}" class="form-control bg-white text-dark mb-3" readonly>
+                    
+                    <label class="fw-bold">Product Details:</label>
+                    <input type="text" value="{{ f.details }}" class="form-control bg-white text-dark mb-3" readonly>
+                    
+                    <label class="fw-bold">Feedback:</label>
+                    <textarea class="form-control bg-white text-dark mb-3" rows="3" readonly>{{ f.desc }}</textarea>
+                    
+                </div>
+            </div>
+        </div>
+        {%endfor%}
+    </div>
+</div>
+
+{% endblock body %}

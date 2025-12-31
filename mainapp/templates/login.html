@@ -1,0 +1,38 @@
+{%extends 'parent.html'%}
+{%block body%}
+<div class="row my-5">
+    <div class="col-md-8 mx-auto p-5">
+        <form action="" method="post" 
+              class="w-50 mx-auto p-5 rounded-4 shadow-lg"
+              style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3);">
+            {%csrf_token%}
+            
+            <h3 class="text-center mb-4" style="color: maroon; font-weight: bold;">
+                <i class="fas fa-user-circle"></i> Student Login
+            </h3>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Enter Your Email:</label>
+                <input type="email" name="email" class="form-control rounded-pill shadow-sm" placeholder="example@email.com">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Enter Your Password:</label>
+                <input type="password" name="password" class="form-control rounded-pill shadow-sm" placeholder="••••••••">
+            </div>
+
+            <input type="submit" value="Login" class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm">
+
+            <p class="text-center mt-4 mb-0">
+                <a href="{%url 'mainapp:reg'%}" class="text-decoration-none fw-bold" style="color: maroon;">
+                    <i class="fas fa-user-plus"></i> Create New Account
+                </a>
+            </p>
+        </form>
+    </div>
+</div>
+{%endblock%}
+
+{%block title%}
+Student login
+{%endblock%}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RECG Smart Canteen</title>
+</head>
+<body style="margin:0; padding:0; background-color:#eef2f7; font-family: Arial, sans-serif;">
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#eef2f7">
+<tr>
+<td align="center">
+
+<!-- Container -->
+<table width="720" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="border-radius:10px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+
+<!-- Hero -->
+<tr>
+<td align="center" bgcolor="#0062ff" style="background:linear-gradient(135deg, #0062ff, #00b3a4); padding:40px 20px; color:#fff;">
+  <img src="https://recgonda.ac.in/Content/img/mainlogo.png" width="64" height="64" style="display:block; margin-bottom:10px; border-radius:8px;">
+  <h1 style="margin:0; font-size:26px; font-weight:bold;">RECG Gonda • Smart Canteen System</h1>
+  <p style="margin:8px 0 0; font-size:15px;">Fast ordering • Real-time inventory • Cashless payments</p>
+</td>
+</tr>
+
+<!-- Intro -->
+<tr>
+<td style="padding:20px;">
+  <div style="background-color:#f6fbff; border-left:5px solid #2e91ff; padding:15px; font-size:15px; line-height:1.5; border-radius:6px;">
+    Dear <strong>{{ name }}</strong>,<br>
+    Welcome to the <strong>RECG Gonda Smart Canteen System</strong> — a modern, web-based platform to browse menus, place orders, pay securely, and track everything effortlessly.
+  </div>
+</td>
+</tr>
+
+<!-- Features (Two per row) -->
+<tr>
+<td style="padding:0 20px;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <!-- Card 1 -->
+      <td width="50%" valign="top" style="padding:10px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border:1px solid #edf0f4; border-radius:8px;">
+          <tr><td style="padding:15px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" width="40" height="40" style="display:block; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:16px; color:#0b7f78;">Streamlined Menu</h3>
+            <p style="margin:6px 0 0; font-size:13px; color:#555;">View categorized items with clear pricing and availability indicators.</p>
+          </td></tr>
+        </table>
+      </td>
+
+      <!-- Card 2 -->
+      <td width="50%" valign="top" style="padding:10px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border:1px solid #edf0f4; border-radius:8px;">
+          <tr><td style="padding:15px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png" width="40" height="40" style="display:block; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:16px; color:#0b7f78;">Easy Ordering</h3>
+            <p style="margin:6px 0 0; font-size:13px; color:#555;">Place orders quickly and receive live status updates.</p>
+          </td></tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr>
+      <!-- Card 3 -->
+      <td width="50%" valign="top" style="padding:10px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border:1px solid #edf0f4; border-radius:8px;">
+          <tr><td style="padding:15px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/679/679922.png" width="40" height="40" style="display:block; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:16px; color:#0b7f78;">Live Inventory</h3>
+            <p style="margin:6px 0 0; font-size:13px; color:#555;">Real-time stock visibility to avoid out-of-stock issues.</p>
+          </td></tr>
+        </table>
+      </td>
+
+      <!-- Card 4 -->
+      <td width="50%" valign="top" style="padding:10px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border:1px solid #edf0f4; border-radius:8px;">
+          <tr><td style="padding:15px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" width="40" height="40" style="display:block; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:16px; color:#0b7f78;">Cashless Payments</h3>
+            <p style="margin:6px 0 0; font-size:13px; color:#555;">Seamless integration with online payment methods.</p>
+          </td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</td>
+</tr>
+
+<!-- Credentials -->
+<tr>
+<td style="padding:20px;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f9fafc" style="border:1px solid #e0e4e8; border-radius:8px;">
+    <tr><td style="padding:15px; font-size:14px;">
+      <strong style="color:#0b7f78;">Your Access Details</strong><br><br>
+      Email: {{ email }}<br>
+      Password: {{ password }}
+    </td></tr>
+  </table>
+</td>
+</tr>
+
+<!-- Buttons -->
+<tr>
+<td align="center" style="padding:20px;">
+  <a href="#" style="display:inline-block; background:#0aa388; color:#fff; padding:12px 20px; text-decoration:none; border-radius:6px; font-weight:bold; margin-right:10px;">Open Smart Canteen</a>
+  <a href="#" style="display:inline-block; background:#f0f5ff; color:#24418a; padding:12px 20px; text-decoration:none; border-radius:6px; font-weight:bold;">View Today’s Menu</a>
+</td>
+</tr>
+
+<!-- Footer -->
+<tr>
+<td align="center" bgcolor="#f4f6fa" style="padding:15px; font-size:12px; color:#666;">
+  © {{ year }} RECG Gonda — Smart Canteen System. All rights reserved.
+</td>
+</tr>
+
+</table>
+<!-- End Container -->
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

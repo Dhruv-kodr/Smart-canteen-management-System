@@ -1,0 +1,268 @@
+{% extends "adminparent.html" %}
+{% block body %}
+<style>
+    /* Modern Form Container */
+    .form-container {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    /* Elegant Header */
+    .form-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.1;
+    }
+
+    .form-header h3 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .form-header i {
+        margin-right: 12px;
+        font-size: 1.3rem;
+    }
+
+    /* Form Body */
+    .form-body {
+        padding: 40px;
+    }
+
+    /* Input Groups */
+    .input-group {
+        position: relative;
+        margin-bottom: 24px;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #667eea;
+        font-size: 18px;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+
+    .form-control {
+        height: 52px;
+        border: 1.5px solid #e1e5e9;
+        border-radius: 12px;
+        padding: 0 20px 0 50px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background-color: #fafbfc;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        background-color: #ffffff;
+    }
+
+    .form-control:focus + .input-icon {
+        color: #764ba2;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    /* File Upload Styling */
+    .file-upload-container {
+        margin-bottom: 24px;
+    }
+
+    .file-upload-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #2d3748;
+        font-size: 14px;
+    }
+
+    .custom-file-upload {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        border: 1.5px dashed #cbd5e0;
+        border-radius: 12px;
+        background-color: #fafbfc;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .custom-file-upload:hover {
+        border-color: #667eea;
+        background-color: #f7f9fc;
+    }
+
+    .custom-file-upload i {
+        color: #667eea;
+        font-size: 20px;
+        margin-right: 12px;
+    }
+
+    .file-text {
+        flex-grow: 1;
+    }
+
+    .file-text span {
+        display: block;
+        font-size: 14px;
+        color: #4a5568;
+    }
+
+    .file-text small {
+        color: #718096;
+        font-size: 12px;
+    }
+
+    /* Textarea Styling */
+    .textarea-container {
+        margin-bottom: 24px;
+    }
+
+    textarea.form-control {
+        padding: 16px 20px;
+        height: auto;
+        min-height: 120px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        height: 52px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 8px;
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+    }
+
+    /* Form Labels */
+    .form-label {
+        font-weight: 500;
+        color: #2d3748;
+        margin-bottom: 8px;
+        font-size: 14px;
+        display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .form-body {
+            padding: 30px 20px;
+        }
+        
+        .form-header {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="form-container">
+                <!-- Header -->
+                <div class="form-header">
+                    <h3><i class="fas fa-cube"></i> Add New Product</h3>
+                </div>
+
+                <!-- Form -->
+                <form action="" enctype="multipart/form-data" method="post" class="form-body">
+                    {% csrf_token %}
+
+                    <!-- Product Name -->
+                    <div class="input-group">
+                        <i class="fas fa-tag input-icon"></i>
+                        <input type="text" name="name" placeholder="Enter product name" class="form-control" required>
+                    </div>
+
+                    <!-- Product Price -->
+                    <div class="input-group">
+                        <i class="fas fa-dollar-sign input-icon"></i>
+                        <input type="text" name="price" placeholder="Enter product price" class="form-control" required>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="input-group">
+                        <i class="fas fa-list input-icon"></i>
+                        <input type="text" name="cat" placeholder="Enter product category" class="form-control" required>
+                    </div>
+
+                    <!-- Upload Image -->
+                    <div class="file-upload-container">
+                        <label class="form-label">Product Image</label>
+                        <label for="file-upload" class="custom-file-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div class="file-text">
+                                <span>Click to upload product image</span>
+                                <small>PNG, JPG, JPEG up to 5MB</small>
+                            </div>
+                        </label>
+                        <input id="file-upload" type="file" name="pic" class="d-none">
+                    </div>
+
+                    <!-- Description -->
+                    <div class="textarea-container">
+                        <label class="form-label">Product Description</label>
+                        <textarea name="desc" rows="4" placeholder="Enter detailed product description..." class="form-control"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-plus-circle me-2"></i> Add Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+    // File upload display
+    document.getElementById('file-upload').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+        document.querySelector('.file-text span').textContent = fileName;
+    });
+</script>
+{% endblock body %}

@@ -1,0 +1,29 @@
+{%extends 'parent.html'%}
+{%block body%}
+
+<div class="row my-5">
+    <div class="col-md-8 mx-auto p-5">
+        <form action="" method="post" class="form w-75 mx-auto rounded-3 shadow-lg p-4">
+            {%csrf_token%}
+            <h3>Registartion Form</h3>
+            <label for="">Enter your name : </label>
+            <input type="text" name="name" class="form-control rounded-pill">
+            <br>
+            <label for="">Enter Email</label>
+            <input type="email" name="email" id="" class="form-control rounded-pill">
+            <br>
+            <label for="">Enter your number</label>
+            <input type="number" name="number" id="" class="form-control rounded-pill">
+            <br>
+            <label for="">Enter your password</label>
+            <input type="password" name="password" id="" class="form-control rounded-pill">
+            <br><br>
+            <input type="submit" value="Register" class="form-control btn btn-outline-primary">
+        </form>
+    </div>
+</div>
+
+{%endblock%}
+{%block title%}
+registration Form
+{%endblock%}

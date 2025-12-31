@@ -1,0 +1,99 @@
+html,body{
+    overflow-x: hidden;
+}
+.icons i{
+    font-size: 18px;
+    border: 1px solid white;
+    border-radius: 50%;
+    text-align: center;
+    padding-top: 6px;
+    width: 30px;
+    height: 30px;
+}
+.btnn-1{
+    border: 2px solid #ffc107;
+    
+    height: 34px;
+    font-size: 14px;
+    padding:5px 8px;
+    border-radius: 10px;
+}
+.btnn-1 a{
+    text-decoration: none;
+    color: #ffc107;
+}
+.btnn-1:hover{
+    background-color: black;
+    border-color: black;
+}
+.fonts span{
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 14px;
+ }
+
+
+
+.images img{
+    border: 3px solid #8b0000;
+    border-radius: 50%;
+    height: 150px;
+    width: 150px;
+    text-align: center;
+}
+.images-2 img{
+    height: 150px;
+    text-align: center;
+}
+.img-2 img{
+    height: 200px;
+}
+.pos-1{
+    position: absolute;
+    background-color: rgba(12,33,44,0.7);
+    width: 100%;
+    color: white;
+    bottom: 0px;
+    height: 40px;
+    
+    
+ 
+}
+.marks .col .card{
+    height: 350px;
+}
+.pos-1 p{
+    position: absolute;
+    color: white;
+    height: 10px;
+    top: 5px;
+    left: 25%;
+    font-size: 20px;
+ 
+}
+.footer h5{
+   border-bottom: 2px solid rgb(251, 136, 3);
+   width: fit-content;
+    line-height: 40px;
+    color: white;
+    
+    font-weight: 700;
+}
+.footer p{
+  font-weight: 600;
+ 
+  color: white;
+}
+.footer ul>li{
+    list-style-type: none;
+    margin-left: -30px;
+    line-height: 30px;
+    
+}
+.footer ul>li a{
+    text-decoration: none;
+    color: white;
+}
+
+
+

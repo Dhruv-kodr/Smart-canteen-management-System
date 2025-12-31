@@ -1,0 +1,50 @@
+{% extends "stuparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12 text-dar">
+            <h1 style="text-align:center; color: maroon;">View cart</h1>   
+              
+            <div class="row">
+                <div class="col-sm-12">
+                  <div class="col-sm-12 text-end my-4 pe-4">
+                    <a href="{%url 'studentapp:buy'%}" class="btn btn-outline-dark">CheckOut</a>
+                  </div>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4 py-4 ">
+      {% for i in c%}
+  <div class="col">
+    <div class="card h-100 bg-white text-dark shadow-lg">
+      <img src="/media/{{i.proimg}}" class="card-img-top p-4 shadow-sm" height="250px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title text-center bg-warning py-2">{{i.proname}}</h5>
+        <h5 class="card-title text-start  py-1 text-dark">Price :{{i.proprice}}</h5>
+        <h5 class=" py-2"><b>Quantity: </b><span>{{i.qty}}</span></h5>
+        </div>
+        <div class="card-footer d-flex justify-content-between" >
+          {%if i.qty == '1'%}
+          <a class="btn btn-secondary btn-sm"> - </a>
+          {%else%}
+          <a href="{%url 'studentapp:subcart' i.id %}" class="btn btn-warning btn-sm"> - </a>
+          {%endif%}
+          <span>{{i.qty}}</span>
+          <a href="{%url 'studentapp:addcart' i.id %}" class="btn btn-sm btn btn-secondary">+</a>
+
+        </div>
+        <div class="d-flex justift-content-between">
+        <div class=" m-2  mx-auto  btn btn-sm py-2 bg-success text-center">
+          <a href="{%url 'studentapp:buy' i.id %}" class="text-decoration-none text-white ">Buy 🛒 </div></a>
+        <div class=" m-2  mx-auto  btn btn-sm py-2 bg-danger text-center">
+        <a href="{%url 'studentapp:delcart' i.id %}" class="text-decoration-none text-white ">  Delete 🗑️ </a>
+        </div>
+
+        </div>
+      </div>
+  </div>
+  {%endfor%}
+</div>
+                </div>
+              </div>
+
+
+        </div>
+    </div>
+{% endblock body %}

@@ -1,0 +1,92 @@
+{% extends "stuparent.html" %}
+{% block body %}
+    <!-- <div class="row">
+        <div class="col-sm-12">
+            <h1 style="text-align:center; color: maroon;">Student Home</h1>   
+              
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6 mx-auto text-dark  p-5 shadow-lg bg-light rounded-3">
+            <h4 style="text-align: center;"><u>Student Feedback</u></h4>
+            <form action=""  method="post" class="mx-auto w-75 text-dark p-5 bg-light shadow-lg rounded-3">
+                        {%csrf_token%}
+                        <label for="">Enter product details</label>
+                        <input type="text" name="details" class="rounded-pill form-control ps-4 text-light">
+                        <br>
+                        <label for="">Enter your name</label>
+                        <input type="text" name="name" class="rounded-pill form-control ps-4 text-light">
+                        <br><br>
+
+                        <label for="">Feedback</label>
+                        <textarea name="desc" id="" class=" bg-none form-control ps-4 text-light"></textarea>
+                        <br><br>
+                        <input type="submit" class="btn form-control bg-primary" value="Add Feedback">
+                    </form>
+        </div>
+        </div> -->
+
+
+
+<div class="container my-5">
+    <!-- Page Title -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="fw-bold" style="color: maroon;">Student Home</h1>
+        </div>
+    </div>
+
+    <!-- Feedback Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12">
+            <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #fdfcfb, #e2d1c3);">
+                <div class="card-body p-5">
+                    <h4 class="text-center fw-bold mb-5 text-dark"><u>Student Feedback</u></h4>
+
+                    <form action="" method="post" class="text-dark">
+                        {% csrf_token %}
+
+                        <!-- Product Details -->
+                        <div class="mb-4 input-group">
+                            <span class="input-group-text bg-white border-0 rounded-start-pill">
+                                <i class="bi bi-box-seam text-primary fs-5"></i>
+                            </span>
+                            <input type="text" name="details" placeholder="Enter product details" 
+                                   class="form-control bg-white text-dark border-0 shadow-sm rounded-end-pill ps-3">
+                        </div>
+
+                        <!-- Name -->
+                        <div class="mb-4 input-group">
+                            <span class="input-group-text bg-white border-0 rounded-start-pill">
+                                <i class="bi bi-person-fill text-success fs-5"></i>
+                            </span>
+                            <input type="text" name="name" placeholder="Enter your name" 
+                                   class="form-control bg-white text-dark border-0 shadow-sm rounded-end-pill ps-3">
+                        </div>
+
+                        <!-- Feedback -->
+                        <div class="mb-4 input-group">
+                            <span class="input-group-text bg-white border-0 rounded-start-4">
+                                <i class="bi bi-chat-text-fill text-warning fs-5"></i>
+                            </span>
+                            <textarea name="desc" rows="4" placeholder="Write your feedback..."
+                                      class="form-control bg-white text-dark border-0 shadow-sm rounded-end-4 ps-3"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill fw-bold shadow-sm py-2 fs-5">
+                                <i class="bi bi-send-fill me-2"></i> Add Feedback
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock body %}

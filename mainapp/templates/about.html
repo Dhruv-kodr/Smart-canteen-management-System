@@ -1,0 +1,56 @@
+{%extends 'parent.html'%}
+{%block body%}
+{%load static%}
+<!-- background start-->
+<div class="row">
+    <div class="col-md-12 p-0" style="background: url('../static/img/back-1.jpg') no-repeat center center; background-size: cover;">
+        <div style="background-color: rgba(0, 0, 0, 0.5);">
+            <div class="container">
+                <div class="d-flex flex-column justify-content-center" style="min-height: 300px">
+                    <h3 class="display-7 text-white text-uppercase fw-bold">About</h3>
+                    <div class="d-inline-flex text-white">
+                        <p class="m-0 text-uppercase"><a class="text-white" href="/" style="text-decoration:none;">Home</a></p>
+                        <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                        <p class="m-0 text-uppercase">About</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- background end-->
+
+
+<!-- main start -->
+ <div class="container-fluid" style="background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url('../static/img/bg1.jpg'); background-size:cover; background-attachment:fixed;background-repeat:no-repeat">
+
+    <div class="row py-4">
+        <div class="col-md-10 mx-auto">
+            <div class="row shadow-lg py-3 px-3 rounded-3" >
+                <h4 style="color: #8b0000;">About Rajkiya Engineering College, Gonda</h4>
+                <div class="col-md-6">
+                    <hr>
+                    <p style="text-align: justify;line-height:30px">Rajkiya Engineering College, Gonda has been recently established by the Government of Uttar Pradesh in the year 2023 offering 4-year undergraduate B.Tech. programme in four disciplines, viz Computer Science and Engineering, Information Technology, Electronics Engineering and Electrical Engineering with annual intake of 60 in each discipline. The B.Tech. course in all four disciplines is affiliated to Dr. A.P.J. Abdul Kalam Technical University, Lucknow.
+
+During its first academic session 2023-24, the college will operate from the fully residential campus of its mentor institution, Rajkiya Engineering College, Sonbhadra. The 30 acres campus comprises of an administrative block, academic blocks, a workshop, hostels for boys and girls with cooperative mess, student activity centre, canteen, health centre, gym, 24/7 electricity and water supply and other sports and recreational facilities.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="{%static 'img/college-1.jpg'%}" class="img-fluid rounded-3" height="200" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="row py-4">
+        <div class="col-md-10 mx-auto">
+            <div class="row  shadow-lg py-3 px-3 rounded-3 px-3 py-3">
+                <h4 style="color: #8b0000;">Affiliation Letter and Service Rules</h4>
+                <hr>
+                <p>Uploaded Soon...</p>
+            </div>
+        </div>
+    </div>
+
+
+ </div>
+<!-- main end -->
+{%endblock%}

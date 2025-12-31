@@ -1,0 +1,46 @@
+{% extends "adminparent.html" %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12 mx-auto rounded-3">
+            <h1 style="text-align:center; color: maroon;">Proccessing Orders</h1>   
+
+        </div>
+    </div>
+
+   <div class="row my-5" >
+        <div class="col-sm-12 mx-auto p-5  shadow-lg bg-light rounded-3 text-dark">
+            <h5 class="text-dark">View processing Orders</h5>
+            <table class="table table-bordered table-responsive  text-dark text-center">
+                
+                <thead>
+                    <tr>
+                        <th>sr no</th>
+                        <th>Product id</th>
+                        <th>Student name</th>
+                        <th>Product name</th>
+                        <th>Total items</th>
+                        <th>Total ammount</th>
+                        <th>Payment Mode</th>
+                        <th>Transaction ID</th>
+                        <th>status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                   {%for i in pr%}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.id}}</td>
+                        <td>{{i.stuname}}</td>
+                        <td>{{i.proname}}</td>
+                        <td>{{i.qty}}</td>
+                        <td>{{i.ammount}}</td>
+                        <td>{{i.mode}}</td>
+                        <td>{{i.transactionid}}</td>
+                        <td><a href="{%url 'adminapp:deorder' i.id %}" class="btn btn-sm btn-warning">Deliver now</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock body %}

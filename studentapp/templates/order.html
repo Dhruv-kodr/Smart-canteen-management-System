@@ -1,0 +1,291 @@
+{% extends "stuparent.html" %}
+{% block body %}
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="page-header p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);">
+                    <h1 class="text-center text-white mb-0"><i class="fas fa-history me-3"></i>Order History</h1>
+                    <p class="text-center text-white-50 mb-0 mt-2">Track and manage all your orders in one place</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Status Summary Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card status-card border-warning h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas fa-clock fa-2x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Pending Orders</h5>
+                        <p class="card-text display-6 fw-bold">{{ po|length }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card status-card border-info h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas fa-cogs fa-2x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Processing Orders</h5>
+                        <p class="card-text display-6 fw-bold">{{ pr|length }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card status-card border-danger h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas fa-times-circle fa-2x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Cancelled Orders</h5>
+                        <p class="card-text display-6 fw-bold">{{ ca|length }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Orders Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-lg border-0 rounded-3">
+                    <div class="card-header bg-warning text-dark rounded-top-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>Pending Orders
+                            <span class="badge bg-dark ms-2">{{ po|length }}</span>
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if po %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product ID</th>
+                                        <th>Product Name</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Payment Mode</th>
+                                        <th>Transaction ID</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in po %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td><span class="badge bg-secondary">#{{ i.id }}</span></td>
+                                        <td>{{ i.proname }}</td>
+                                        <td>{{ i.qty }}</td>
+                                        <td><span class="fw-bold text-success">${{ i.ammount }}</span></td>
+                                        <td>
+                                            <span class="badge {% if i.mode == 'Credit Card' %}bg-primary{% elif i.mode == 'PayPal' %}bg-info{% else %}bg-secondary{% endif %}">
+                                                {{ i.mode }}
+                                            </span>
+                                        </td>
+                                        <td><code>{{ i.transactionid }}</code></td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="fas fa-clock me-1"></i> Pending
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i> View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center p-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No pending orders found.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Orders Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card shadow-lg border-0 rounded-3">
+                    <div class="card-header bg-info text-white rounded-top-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cogs me-2"></i>Processing Orders
+                            <span class="badge bg-dark ms-2">{{ pr|length }}</span>
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if pr %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product ID</th>
+                                        <th>Product Name</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Payment Mode</th>
+                                        <th>Transaction ID</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in pr %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td><span class="badge bg-secondary">#{{ i.id }}</span></td>
+                                        <td>{{ i.proname }}</td>
+                                        <td>{{ i.qty }}</td>
+                                        <td><span class="fw-bold text-success">${{ i.ammount }}</span></td>
+                                        <td>
+                                            <span class="badge {% if i.mode == 'Credit Card' %}bg-primary{% elif i.mode == 'PayPal' %}bg-info{% else %}bg-secondary{% endif %}">
+                                                {{ i.mode }}
+                                            </span>
+                                        </td>
+                                        <td><code>{{ i.transactionid }}</code></td>
+                                        <td>
+                                            <span class="badge bg-info text-white">
+                                                <i class="fas fa-cogs me-1"></i> Processing
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i> View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center p-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No processing orders found.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancelled Orders Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-lg border-0 rounded-3">
+                    <div class="card-header bg-danger text-white rounded-top-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-times-circle me-2"></i>Cancelled Orders
+                            <span class="badge bg-dark ms-2">{{ ca|length }}</span>
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if ca %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product ID</th>
+                                        <th>Product Name</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Payment Mode</th>
+                                        <th>Transaction ID</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in ca %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td><span class="badge bg-secondary">#{{ i.id }}</span></td>
+                                        <td>{{ i.proname }}</td>
+                                        <td>{{ i.qty }}</td>
+                                        <td><span class="fw-bold text-success">${{ i.ammount }}</span></td>
+                                        <td>
+                                            <span class="badge {% if i.mode == 'Credit Card' %}bg-primary{% elif i.mode == 'PayPal' %}bg-info{% else %}bg-secondary{% endif %}">
+                                                {{ i.mode }}
+                                            </span>
+                                        </td>
+                                        <td><code>{{ i.transactionid }}</code></td>
+                                        <td>
+                                            <span class="badge bg-danger text-white">
+                                                <i class="fas fa-times-circle me-1"></i> Cancelled
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i> View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center p-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No cancelled orders found.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .status-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        
+        .page-header {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            border-top: none;
+            font-weight: 600;
+        }
+        
+        .card-header {
+            font-weight: 600;
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            .table-responsive {
+                font-size: 0.875rem;
+            }
+            
+            .btn-sm {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+{% endblock body %}

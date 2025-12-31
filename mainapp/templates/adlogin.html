@@ -1,0 +1,27 @@
+{%extends 'parent.html'%}
+{%block body%}
+{%load static%}
+<div class="row py-4" style="background:  url(../static/img/back-1.jpg);background-size:cover;background-attachment:scroll;background-repeat:no-repeat;">
+    <div class="col-md-3 mx-auto px-1 py-3 rounded-3 text-white" style="background:linear-gradient(rgb(22, 21, 21),rgb(49, 50, 49));box-shadow:1px 1px 5px 2px  white">
+        <form action="" method="post" class="form w-75 mx-auto rounded-3  py-2"style>
+            {%csrf_token%}
+            <h3>Admin Login Form</h3>
+            
+            <label for="">Enter Email</label>
+            <input type="email" name="email" id="" class="form-control rounded-pill">
+            <br> 
+           
+            <label for="">Enter your password</label>
+            <input type="password" name="password" id="" class="form-control rounded-pill">
+            <br><br>
+            <input type="submit" value="Login" class="form-control btn btn-outline-primary">
+            <br><br>
+             
+        </form>
+    </div>
+</div>
+
+{%endblock%}
+{%block title%}
+registration Form
+{%endblock%}
